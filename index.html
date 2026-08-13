@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>School Result Register</title>
+
+
+    <!-- Excel Library -->
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #f2f4f7;
+
+            margin: 0;
+
+        }
+
+
+        header {
+
+            background: #17365d;
+
+            color: white;
+
+            padding: 20px;
+
+            text-align: center;
+
+        }
+
+
+        header h1 {
+
+            margin: 0;
+
+        }
+
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1100px;
+
+            margin: 25px auto;
+
+        }
+
+
+        .box {
+
+            background: white;
+
+            padding: 20px;
+
+            margin-bottom: 20px;
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 2px 8px
+                rgba(0,0,0,0.08);
+
+        }
+
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-top: 15px;
+
+        }
+
+
+        input,
+        select {
+
+            padding: 10px;
+
+            margin-top: 5px;
+
+            width: 300px;
+
+            max-width: 100%;
+
+            font-size: 15px;
+
+            box-sizing: border-box;
+
+        }
+
+
+        input[type="file"] {
+
+            width: auto;
+
+        }
+
+
+        button {
+
+            padding: 11px 20px;
+
+            margin-top: 20px;
+
+            margin-right: 8px;
+
+            border: none;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+        }
+
+
+        .primary {
+
+            background: #17365d;
+
+            color: white;
+
+        }
+
+
+        .success {
+
+            background: #217346;
+
+            color: white;
+
+        }
+
+
+        .warning {
+
+            background: #c27c0e;
+
+            color: white;
+
+        }
+
+
+        .danger {
+
+            background: #a61c1c;
+
+            color: white;
+
+        }
+
+
+        .message {
+
+            margin-top: 15px;
+
+            font-weight: bold;
+
+        }
+
+
+        .maximum {
+
+            margin-top: 15px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 20px;
+
+        }
+
+
+        th,
+        td {
+
+            border: 1px solid #ccc;
+
+            padding: 9px;
+
+            text-align: center;
+
+        }
+
+
+        th {
+
+            background: #17365d;
+
+            color: white;
+
+        }
+
+
+        .marksInput {
+
+            width: 130px;
+
+            text-align: center;
+
+        }
+
+
+        .records {
+
+            overflow-x: auto;
+
+        }
+
+
+        .hidden {
+
+            display: none;
+
+        }
+
+
+        @media(max-width:600px) {
+
+            input,
+            select {
+
+                width: 100%;
+
+            }
+
+            table {
+
+                font-size: 13px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+<header>
+
+    <h1>SCHOOL RESULT REGISTER</h1>
+
+    <p>Student Marks Entry System</p>
+
+</header>
+
+
+
+<div class="container">
+
+
+
+    <!-- TEACHER -->
+
+    <div class="box">
+
+        <h2>1. Teacher Information</h2>
+
+
+        <label>
+            Teacher Name
+        </label>
+
+
+        <input
+            type="text"
+            id="teacherName"
+            placeholder="Enter Teacher Name"
+        >
+
+    </div>
+
+
+
+    <!-- STUDENT CSV -->
+
+    <div class="box">
+
+        <h2>2. Student List</h2>
+
+
+        <p>
+            Select your
+            <strong>students.csv</strong>
+            file.
+        </p>
+
+
+        <input
+            type="file"
+            id="studentFile"
+            accept=".csv"
+        >
+
+
+        <div
+            id="studentMessage"
+            class="message">
+        </div>
+
+    </div>
+
+
+
+    <!-- RESULT INFORMATION -->
+
+    <div class="box">
+
+        <h2>3. Result Information</h2>
+
+
+        <label>
+            Class
+        </label>
+
+
+        <select id="className">
+
+            <option value="">
+                Select Class
+            </option>
+
+        </select>
+
+
+
+        <label>
+            Assessment
+        </label>
+
+
+        <select
+            id="exam"
+            onchange="showMaximumMarks()">
+
+            <option value="">
+                Select Assessment
+            </option>
+
+            <option value="FA1">
+                FA1
+            </option>
+
+            <option value="FA2">
+                FA2
+            </option>
+
+            <option value="FA3">
+                FA3
+            </option>
+
+            <option value="FA4">
+                FA4
+            </option>
+
+            <option value="FA5">
+                FA5
+            </option>
+
+            <option value="FA6">
+                FA6
+            </option>
+
+            <option value="Summative Assessment">
+                Summative Assessment
+            </option>
+
+            <option value="Extra-Curricular">
+                Extra-Curricular
+            </option>
+
+        </select>
+
+
+        <div
+            id="maximumMarks"
+            class="maximum">
+        </div>
+
+
+
+        <label>
+            Subject
+        </label>
+
+
+        <select id="subject">
+
+            <option value="">
+                Select Subject
+            </option>
+
+            <option value="English">
+                English
+            </option>
+
+            <option value="Mathematics">
+                Mathematics
+            </option>
+
+            <option value="Science">
+                Science
+            </option>
+
+            <option value="Social Science">
+                Social Science
+            </option>
+
+            <option value="Urdu">
+                Urdu
+            </option>
+
+            <option value="Hindi">
+                Hindi
+            </option>
+
+            <option value="Computer">
+                Computer
+            </option>
+
+        </select>
+
+
+        <br>
+
+
+        <button
+            class="primary"
+            onclick="loadStudents()">
+
+            Load Students
+
+        </button>
+
+
+        <div
+            id="resultMessage"
+            class="message">
+        </div>
+
+    </div>
+
+
+
+    <!-- MARKS -->
+
+    <div
+        class="box hidden"
+        id="marksBox">
+
+        <h2>4. Enter Marks</h2>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Roll No.
+                    </th>
+
+                    <th>
+                        Marks / Status
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody
+                id="studentTable">
+            </tbody>
+
+        </table>
+
+
+        <button
+            class="success"
+            onclick="saveAllMarks()">
+
+            Save All Marks
+
+        </button>
+
+
+        <div
+            id="saveMessage"
+            class="message">
+        </div>
+
+    </div>
+
+
+
+    <!-- RECORDS -->
+
+    <div class="box">
+
+        <h2>5. Saved Records</h2>
+
+
+        <button
+            class="primary"
+            onclick="showRecords()">
+
+            View Saved Records
+
+        </button>
+
+
+        <button
+            class="success"
+            onclick="exportToExcel()">
+
+            Export to Excel
+
+        </button>
+
+
+        <button
+            class="danger"
+            onclick="clearAllRecords()">
+
+            Clear All Records
+
+        </button>
+
+
+        <div
+            id="recordsBox"
+            class="records hidden">
+
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Teacher</th>
+
+                        <th>Class</th>
+
+                        <th>Assessment</th>
+
+                        <th>Subject</th>
+
+                        <th>Roll No.</th>
+
+                        <th>Marks</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="recordsTable">
+                </tbody>
+
+            </table>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+// ========================================
+// MAXIMUM MARKS
+// ========================================
+
+const maximumMarks = {
+
+    "FA1": 5,
+
+    "FA2": 5,
+
+    "FA3": 5,
+
+    "FA4": 5,
+
+    "FA5": 5,
+
+    "FA6": 5,
+
+    "Summative Assessment": 50,
+
+    "Extra-Curricular": 20
+
+};
+
+
+
+// ========================================
+// VARIABLES
+// ========================================
+
+let students = {};
+
+let savedMarks = [];
+
+
+
+// ========================================
+// LOAD SAVED MARKS
+// ========================================
+
+try {
+
+    savedMarks =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolMarks"
+            )
+        ) || [];
+
+}
+
+catch {
+
+    savedMarks = [];
+
+}
+
+
+
+// ========================================
+// LOAD SAVED TEACHER
+// ========================================
+
+const savedTeacher =
+    localStorage.getItem(
+        "teacherName"
+    );
+
+
+if (savedTeacher) {
+
+    document.getElementById(
+        "teacherName"
+    ).value =
+        savedTeacher;
+
+}
+
+
+
+// ========================================
+// LOAD SAVED STUDENTS
+// ========================================
+
+const savedStudents =
+    localStorage.getItem(
+        "studentList"
+    );
+
+
+if (savedStudents) {
+
+    try {
+
+        students =
+            JSON.parse(
+                savedStudents
+            );
+
+        loadClassDropdown();
+
+
+        let total = 0;
+
+
+        for (
+            let c in students
+        ) {
+
+            total +=
+                students[c].length;
+
+        }
+
+
+        document.getElementById(
+            "studentMessage"
+        ).innerHTML =
+
+            "Saved student list loaded. " +
+
+            total +
+
+            " students found.";
+
+    }
+
+    catch {
+
+        students = {};
+
+    }
+
+}
+
+
+
+// ========================================
+// CSV FILE
+// ========================================
+
+document
+    .getElementById(
+        "studentFile"
+    )
+    .addEventListener(
+        "change",
+        function(event) {
+
+
+            const file =
+                event.target.files[0];
+
+
+            if (!file) {
+
+                return;
+
+            }
+
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function(e) {
+
+                    parseCSV(
+                        e.target.result
+                    );
+
+                };
+
+
+            reader.readAsText(file);
+
+        }
+    );
+
+
+
+// ========================================
+// PARSE CSV
+// ========================================
+
+function parseCSV(text) {
+
+
+    students = {};
+
+
+    let lines =
+        text
+            .trim()
+            .split(/\r?\n/);
+
+
+    if (lines.length < 2) {
+
+        document.getElementById(
+            "studentMessage"
+        ).innerHTML =
+            "The CSV file appears to be empty.";
+
+        return;
+
+    }
+
+
+    lines.shift();
+
+
+    lines.forEach(
+        function(line) {
+
+
+            if (!line.trim()) {
+
+                return;
+
+            }
+
+
+            let parts =
+                line.split(",");
+
+
+            if (
+                parts.length < 2
+            ) {
+
+                return;
+
+            }
+
+
+            let className =
+                parts[0]
+                    .trim();
+
+
+            let rollNo =
+                parts[1]
+                    .trim();
+
+
+            if (
+                !className ||
+                !rollNo
+            ) {
+
+                return;
+
+            }
+
+
+            if (
+                !students[className]
+            ) {
+
+                students[className] =
+                    [];
+
+            }
+
+
+            students[className]
+                .push(rollNo);
+
+        }
+    );
+
+
+    for (
+        let className in students
+    ) {
+
+        students[className] =
+            [
+                ...new Set(
+                    students[className]
+                )
+            ];
+
+    }
+
+
+    localStorage.setItem(
+
+        "studentList",
+
+        JSON.stringify(
+            students
+        )
+
+    );
+
+
+    loadClassDropdown();
+
+
+    let totalStudents = 0;
+
+
+    for (
+        let className in students
+    ) {
+
+        totalStudents +=
+            students[className].length;
+
+    }
+
+
+    document.getElementById(
+        "studentMessage"
+    ).innerHTML =
+
+        "Student list imported successfully. " +
+
+        totalStudents +
+
+        " students found.";
+
+}
+
+
+
+// ========================================
+// CLASS DROPDOWN
+// ========================================
+
+function loadClassDropdown() {
+
+
+    const dropdown =
+        document.getElementById(
+            "className"
+        );
+
+
+    dropdown.innerHTML =
+
+        '<option value="">' +
+        'Select Class' +
+        '</option>';
+
+
+    let classes =
+        Object.keys(
+            students
+        );
+
+
+    classes.sort();
+
+
+    classes.forEach(
+        function(className) {
+
+
+            let option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                className;
+
+
+            option.textContent =
+                className;
+
+
+            dropdown.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+
+// ========================================
+// MAXIMUM MARKS DISPLAY
+// ========================================
+
+function showMaximumMarks() {
+
+
+    const exam =
+        document.getElementById(
+            "exam"
+        ).value;
+
+
+    const display =
+        document.getElementById(
+            "maximumMarks"
+        );
+
+
+    if (!exam) {
+
+        display.innerHTML = "";
+
+        return;
+
+    }
+
+
+    display.innerHTML =
+
+        "Maximum Marks: " +
+
+        maximumMarks[exam];
+
+}
+
+
+
+// ========================================
+// LOAD STUDENTS
+// ========================================
+
+function loadStudents() {
+
+
+    const teacherName =
+        document.getElementById(
+            "teacherName"
+        ).value.trim();
+
+
+    const className =
+        document.getElementById(
+            "className"
+        ).value;
+
+
+    const exam =
+        document.getElementById(
+            "exam"
+        ).value;
+
+
+    const subject =
+        document.getElementById(
+            "subject"
+        ).value;
+
+
+    if (!teacherName) {
+
+        alert(
+            "Please enter Teacher Name."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        Object.keys(
+            students
+        ).length === 0
+    ) {
+
+        alert(
+            "Please import students.csv first."
+        );
+
+        return;
+
+    }
+
+
+    if (!className) {
+
+        alert(
+            "Please select Class."
+        );
+
+        return;
+
+    }
+
+
+    if (!exam) {
+
+        alert(
+            "Please select Assessment."
+        );
+
+        return;
+
+    }
+
+
+    if (!subject) {
+
+        alert(
+            "Please select Subject."
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+
+        "teacherName",
+
+        teacherName
+
+    );
+
+
+    const studentList =
+        students[className];
+
+
+    if (!studentList) {
+
+        alert(
+            "No students found for this class."
+        );
+
+        return;
+
+    }
+
+
+    const table =
+        document.getElementById(
+            "studentTable"
+        );
+
+
+    table.innerHTML = "";
+
+
+    studentList.forEach(
+        function(rollNo) {
+
+
+            const existing =
+                savedMarks.find(
+                    function(record) {
+
+
+                        return (
+
+                            record.className ===
+                            className
+
+                            &&
+
+                            record.exam ===
+                            exam
+
+                            &&
+
+                            record.subject ===
+                            subject
+
+                            &&
+
+                            record.rollNo ===
+                            rollNo
+
+                        );
+
+                    }
+                );
+
+
+            let marks = "";
+
+
+            if (existing) {
+
+                marks =
+                    existing.marks;
+
+            }
+
+
+            const row =
+                table.insertRow();
+
+
+            const cell1 =
+                row.insertCell(0);
+
+
+            const cell2 =
+                row.insertCell(1);
+
+
+            cell1.textContent =
+                rollNo;
+
+
+            cell2.innerHTML =
+
+                '<input ' +
+
+                'type="text" ' +
+
+                'class="marksInput" ' +
+
+                'data-roll="' +
+                rollNo +
+                '" ' +
+
+                'value="' +
+                marks +
+                '" ' +
+
+                'placeholder="Marks / ABSENT">';
+
+        }
+    );
+
+
+    document.getElementById(
+        "marksBox"
+    ).classList.remove(
+        "hidden"
+    );
+
+
+    document.getElementById(
+        "resultMessage"
+    ).innerHTML =
+
+        studentList.length +
+
+        " students loaded.";
+
+}
+
+
+
+// ========================================
+// SAVE ALL MARKS
+// ========================================
+
+function saveAllMarks() {
+
+
+    const teacherName =
+        document.getElementById(
+            "teacherName"
+        ).value.trim();
+
+
+    const className =
+        document.getElementById(
+            "className"
+        ).value;
+
+
+    const exam =
+        document.getElementById(
+            "exam"
+        ).value;
+
+
+    const subject =
+        document.getElementById(
+            "subject"
+        ).value;
+
+
+    const max =
+        maximumMarks[exam];
+
+
+    const inputs =
+        document.querySelectorAll(
+            ".marksInput"
+        );
+
+
+    let invalidFound = false;
+
+
+    inputs.forEach(
+        function(input) {
+
+
+            if (invalidFound) {
+
+                return;
+
+            }
+
+
+            const rollNo =
+                input.dataset.roll;
+
+
+            const marks =
+                input.value
+                    .trim();
+
+
+            if (!marks) {
+
+                return;
+
+            }
+
+
+            if (
+                marks.toUpperCase() ===
+                "ABSENT"
+            ) {
+
+
+                saveRecord(
+
+                    teacherName,
+
+                    className,
+
+                    exam,
+
+                    subject,
+
+                    rollNo,
+
+                    "ABSENT"
+
+                );
+
+
+                return;
+
+            }
+
+
+            const numberMarks =
+                Number(marks);
+
+
+            if (
+                isNaN(numberMarks)
+
+                ||
+
+                numberMarks < 0
+
+                ||
+
+                numberMarks > max
+
+            ) {
+
+
+                alert(
+
+                    "Invalid marks for Roll No. " +
+
+                    rollNo +
+
+                    ". Maximum allowed: " +
+
+                    max
+
+                );
+
+
+                invalidFound = true;
+
+
+                return;
+
+            }
+
+
+            saveRecord(
+
+                teacherName,
+
+                className,
+
+                exam,
+
+                subject,
+
+                rollNo,
+
+                numberMarks
+
+            );
+
+        }
+    );
+
+
+    if (invalidFound) {
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+
+        "schoolMarks",
+
+        JSON.stringify(
+            savedMarks
+        )
+
+    );
+
+
+    document.getElementById(
+        "saveMessage"
+    ).innerHTML =
+
+        "All marks saved successfully.";
+
+}
+
+
+
+// ========================================
+// SAVE ONE RECORD
+// ========================================
+
+function saveRecord(
+
+    teacherName,
+
+    className,
+
+    exam,
+
+    subject,
+
+    rollNo,
+
+    marks
+
+) {
+
+
+    const existingIndex =
+        savedMarks.findIndex(
+            function(record) {
+
+
+                return (
+
+                    record.className ===
+                    className
+
+                    &&
+
+                    record.exam ===
+                    exam
+
+                    &&
+
+                    record.subject ===
+                    subject
+
+                    &&
+
+                    record.rollNo ===
+                    rollNo
+
+                );
+
+            }
+        );
+
+
+    if (
+        existingIndex !== -1
+    ) {
+
+
+        savedMarks[
+            existingIndex
+        ].teacherName =
+            teacherName;
+
+
+        savedMarks[
+            existingIndex
+        ].marks =
+            marks;
+
+
+    }
+
+    else {
+
+
+        savedMarks.push({
+
+            teacherName:
+                teacherName,
+
+            className:
+                className,
+
+            exam:
+                exam,
+
+            subject:
+                subject,
+
+            rollNo:
+                rollNo,
+
+            marks:
+                marks
+
+        });
+
+    }
+
+}
+
+
+
+// ========================================
+// SHOW RECORDS
+// ========================================
+
+function showRecords() {
+
+
+    const table =
+        document.getElementById(
+            "recordsTable"
+        );
+
+
+    table.innerHTML = "";
+
+
+    if (
+        savedMarks.length === 0
+    ) {
+
+
+        table.innerHTML =
+
+            '<tr>' +
+
+            '<td colspan="6">' +
+
+            'No saved records found.' +
+
+            '</td>' +
+
+            '</tr>';
+
+    }
+
+    else {
+
+
+        savedMarks.forEach(
+            function(record) {
+
+
+                const row =
+                    table.insertRow();
+
+
+                row.insertCell(0)
+                    .textContent =
+                    record.teacherName || "";
+
+
+                row.insertCell(1)
+                    .textContent =
+                    record.className;
+
+
+                row.insertCell(2)
+                    .textContent =
+                    record.exam;
+
+
+                row.insertCell(3)
+                    .textContent =
+                    record.subject;
+
+
+                row.insertCell(4)
+                    .textContent =
+                    record.rollNo;
+
+
+                row.insertCell(5)
+                    .textContent =
+                    record.marks;
+
+            }
+        );
+
+    }
+
+
+    document.getElementById(
+        "recordsBox"
+    ).classList.remove(
+        "hidden"
+    );
+
+}
+
+
+
+// ========================================
+// EXPORT PROPER EXCEL WORKBOOK
+// ========================================
+
+function exportToExcel() {
+
+
+    if (
+        savedMarks.length === 0
+    ) {
+
+        alert(
+            "There are no saved marks to export."
+        );
+
+        return;
+
+    }
+
+
+    // Check Excel library
+
+    if (
+        typeof XLSX ===
+        "undefined"
+    ) {
+
+        alert(
+
+            "Excel library could not be loaded.\n\n" +
+
+            "Please make sure your computer is connected to the internet and try again."
+
+        );
+
+        return;
+
+    }
+
+
+    const workbook =
+        XLSX.utils.book_new();
+
+
+    // Find unique Class + Subject combinations
+
+    const groups = {};
+
+
+    savedMarks.forEach(
+        function(record) {
+
+
+            const key =
+
+                record.className +
+
+                "||" +
+
+                record.subject;
+
+
+            if (!groups[key]) {
+
+                groups[key] = {
+
+                    className:
+                        record.className,
+
+                    subject:
+                        record.subject,
+
+                    records: []
+
+                };
+
+            }
+
+
+            groups[key]
+                .records
+                .push(record);
+
+        }
+    );
+
+
+
+    // Create one worksheet per Class + Subject
+
+    Object.keys(groups)
+        .sort()
+        .forEach(
+            function(key) {
+
+
+                const group =
+                    groups[key];
+
+
+                const rows = [];
+
+
+                // Title
+
+                rows.push([
+
+                    "SCHOOL RESULT REGISTER"
+
+                ]);
+
+
+                rows.push([
+
+                    "Class:",
+
+                    group.className
+
+                ]);
+
+
+                rows.push([
+
+                    "Subject:",
+
+                    group.subject
+
+                ]);
+
+
+                rows.push([]);
+
+
+                // Headings
+
+                rows.push([
+
+                    "Roll No.",
+
+                    "FA1 /5",
+
+                    "FA2 /5",
+
+                    "FA3 /5",
+
+                    "FA4 /5",
+
+                    "FA5 /5",
+
+                    "FA6 /5",
+
+                    "Summative /50",
+
+                    "Extra-Curricular /20"
+
+                ]);
+
+
+                // Get students belonging to this class
+
+                let classStudents =
+
+                    students[
+                        group.className
+                    ] || [];
+
+
+                // Add any roll numbers found in records
+
+                group.records.forEach(
+                    function(record) {
+
+                        if (
+                            !classStudents
+                                .includes(
+                                    record.rollNo
+                                )
+                        ) {
+
+                            classStudents.push(
+                                record.rollNo
+                            );
+
+                        }
+
+                    }
+                );
+
+
+                // Remove duplicates
+
+                classStudents = [
+
+                    ...new Set(
+                        classStudents
+                    )
+
+                ];
+
+
+                // Sort roll numbers naturally
+
+                classStudents.sort(
+                    function(a, b) {
+
+                        return String(a)
+                            .localeCompare(
+                                String(b),
+                                undefined,
+                                {
+                                    numeric: true
+                                }
+                            );
+
+                    }
+                );
+
+
+                // Create one row per student
+
+                classStudents.forEach(
+                    function(rollNo) {
+
+
+                        const row = [
+
+                            rollNo,
+
+                            "",
+
+                            "",
+
+                            "",
+
+                            "",
+
+                            "",
+
+                            "",
+
+                            "",
+
+                            ""
+
+                        ];
+
+
+                        group.records.forEach(
+                            function(record) {
+
+
+                                if (
+                                    record.rollNo !==
+                                    rollNo
+                                ) {
+
+                                    return;
+
+                                }
+
+
+                                if (
+                                    record.exam ===
+                                    "FA1"
+                                ) {
+
+                                    row[1] =
+                                        record.marks;
+
+                                }
+
+
+                                if (
+                                    record.exam ===
+                                    "FA2"
+                                ) {
+
+                                    row[2] =
+                                        record.marks;
+
+                                }
+
+
+                                if (
+                                    record.exam ===
+                                    "FA3"
+                                ) {
+
+                                    row[3] =
+                                        record.marks;
+
+                                }
+
+
+                                if (
+                                    record.exam ===
+                                    "FA4"
+                                ) {
+
+                                    row[4] =
+                                        record.marks;
+
+                                }
+
+
+                                if (
+                                    record.exam ===
+                                    "FA5"
+                                ) {
+
+                                    row[5] =
+                                        record.marks;
+
+                                }
+
+
+                                if (
+                                    record.exam ===
+                                    "FA6"
+                                ) {
+
+                                    row[6] =
+                                        record.marks;
+
+                                }
+
+
+                                if (
+                                    record.exam ===
+                                    "Summative Assessment"
+                                ) {
+
+                                    row[7] =
+                                        record.marks;
+
+                                }
+
+
+                                if (
+                                    record.exam ===
+                                    "Extra-Curricular"
+                                ) {
+
+                                    row[8] =
+                                        record.marks;
+
+                                }
+
+                            }
+                        );
+
+
+                        rows.push(row);
+
+                    }
+                );
+
+
+                const worksheet =
+                    XLSX.utils.aoa_to_sheet(
+                        rows
+                    );
+
+
+                // Column widths
+
+                worksheet["!cols"] = [
+
+                    { wch: 14 },
+
+                    { wch: 10 },
+
+                    { wch: 10 },
+
+                    { wch: 10 },
+
+                    { wch: 10 },
+
+                    { wch: 10 },
+
+                    { wch: 10 },
+
+                    { wch: 18 },
+
+                    { wch: 22 }
+
+                ];
+
+
+                // Safe Excel sheet name
+
+                let sheetName =
+
+                    group.className +
+
+                    " - " +
+
+                    group.subject;
+
+
+                sheetName =
+
+                    sheetName
+                        .replace(
+                            /[\\\/\?\*\[\]\:]/g,
+                            ""
+                        )
+                        .substring(
+                            0,
+                            31
+                        );
+
+
+                // Make sure sheet name is unique
+
+                let originalName =
+                    sheetName;
+
+                let counter = 2;
+
+
+                while (
+                    workbook
+                        .SheetNames
+                        .includes(
+                            sheetName
+                        )
+                ) {
+
+                    sheetName =
+
+                        (
+                            originalName
+                            .substring(
+                                0,
+                                28
+                            )
+
+                            +
+
+                            " " +
+
+                            counter
+
+                        );
+
+                    counter++;
+
+                }
+
+
+                XLSX.utils.book_append_sheet(
+
+                    workbook,
+
+                    worksheet,
+
+                    sheetName
+
+                );
+
+            }
+        );
+
+
+    // Download
+
+    XLSX.writeFile(
+
+        workbook,
+
+        "SCHOOL_RESULT_REGISTER.xlsx"
+
+    );
+
+}
+
+
+
+// ========================================
+// CLEAR ALL RECORDS
+// ========================================
+
+function clearAllRecords() {
+
+
+    const answer =
+        confirm(
+
+            "Are you sure you want to delete ALL saved marks?"
+
+        );
+
+
+    if (!answer) {
+
+        return;
+
+    }
+
+
+    savedMarks = [];
+
+
+    localStorage.removeItem(
+        "schoolMarks"
+    );
+
+
+    document.getElementById(
+        "recordsTable"
+    ).innerHTML = "";
+
+
+    document.getElementById(
+        "recordsBox"
+    ).classList.add(
+        "hidden"
+    );
+
+
+    alert(
+        "All saved marks have been deleted."
+    );
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
